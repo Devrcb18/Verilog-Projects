@@ -1,0 +1,211 @@
+#! /usr/local/iverilog/bin/vvp
+:ivl_version "11.0 (devel)" "(s20150603-642-g3bdb50da)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "vhdl_sys";
+:vpi_module "vhdl_textio";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_0000000000d5d090 .scope module, "sixteenbitadder_tb" "sixteenbitadder_tb" 2 1;
+ .timescale 0 0;
+v0000000000db3cf0_0 .var "a", 15 0;
+v0000000000db5b20_0 .var "b", 15 0;
+v0000000000db5580_0 .var "cin", 0 0;
+v0000000000db7380_0 .net "cout", 0 0, L_0000000000db7100;  1 drivers
+v0000000000db5bc0_0 .net "sum", 15 0, L_0000000000db72e0;  1 drivers
+S_0000000000d56dd0 .scope module, "dut" "sixteenbitadder" 2 6, 3 9 0, S_0000000000d5d090;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "cin";
+    .port_info 1 /INPUT 16 "a";
+    .port_info 2 /INPUT 16 "b";
+    .port_info 3 /OUTPUT 16 "sum";
+    .port_info 4 /OUTPUT 1 "cout";
+v0000000000db3750_0 .net "a", 15 0, v0000000000db3cf0_0;  1 drivers
+v0000000000db37f0_0 .net "b", 15 0, v0000000000db5b20_0;  1 drivers
+v0000000000db3890_0 .net "cin", 0 0, v0000000000db5580_0;  1 drivers
+v0000000000db4150_0 .net "cout", 0 0, L_0000000000db7100;  alias, 1 drivers
+v0000000000db3bb0_0 .net "sum", 15 0, L_0000000000db72e0;  alias, 1 drivers
+v0000000000db3c50_0 .net "t", 2 0, L_0000000000db5e40;  1 drivers
+L_0000000000db6fc0 .part v0000000000db3cf0_0, 0, 4;
+L_0000000000db6840 .part v0000000000db5b20_0, 0, 4;
+L_0000000000db5c60 .part L_0000000000db5e40, 0, 1;
+L_0000000000db68e0 .part v0000000000db3cf0_0, 4, 4;
+L_0000000000db65c0 .part v0000000000db5b20_0, 4, 4;
+L_0000000000db6d40 .part L_0000000000db5e40, 1, 1;
+L_0000000000db6e80 .part v0000000000db3cf0_0, 8, 4;
+L_0000000000db6f20 .part v0000000000db5b20_0, 8, 4;
+L_0000000000db5e40 .concat8 [ 1 1 1 0], L_0000000000db6340, L_0000000000db7060, L_0000000000db6980;
+L_0000000000db5d00 .part L_0000000000db5e40, 2, 1;
+L_0000000000db5760 .part v0000000000db3cf0_0, 12, 4;
+L_0000000000db5ee0 .part v0000000000db5b20_0, 12, 4;
+L_0000000000db72e0 .concat8 [ 4 4 4 4], L_0000000000db6700, L_0000000000db6ac0, L_0000000000db7420, L_0000000000db7240;
+S_0000000000d56f60 .scope module, "a0" "fourbitadder" 3 15, 3 1 0, S_0000000000d56dd0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "cin";
+    .port_info 1 /INPUT 4 "a";
+    .port_info 2 /INPUT 4 "b";
+    .port_info 3 /OUTPUT 4 "sum";
+    .port_info 4 /OUTPUT 1 "cout";
+v0000000000d4ce10_0 .net *"_s11", 4 0, L_0000000000db59e0;  1 drivers
+v0000000000d4c410_0 .net *"_s13", 4 0, L_0000000000db5da0;  1 drivers
+L_0000000000db75d8 .functor BUFT 1, C4<0000>, C4<0>, C4<0>, C4<0>;
+v0000000000d4c4b0_0 .net *"_s16", 3 0, L_0000000000db75d8;  1 drivers
+v0000000000d4ceb0_0 .net *"_s17", 4 0, L_0000000000db67a0;  1 drivers
+L_0000000000db7548 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0000000000d4c550_0 .net/2u *"_s3", 0 0, L_0000000000db7548;  1 drivers
+v0000000000d4c5f0_0 .net *"_s5", 4 0, L_0000000000db56c0;  1 drivers
+L_0000000000db7590 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0000000000d4c7d0_0 .net/2u *"_s7", 0 0, L_0000000000db7590;  1 drivers
+v0000000000d4c870_0 .net *"_s9", 4 0, L_0000000000db60c0;  1 drivers
+v0000000000d4c910_0 .net "a", 3 0, L_0000000000db6fc0;  1 drivers
+v0000000000db3930_0 .net "b", 3 0, L_0000000000db6840;  1 drivers
+v0000000000db43d0_0 .net "cin", 0 0, v0000000000db5580_0;  alias, 1 drivers
+v0000000000db3f70_0 .net "cout", 0 0, L_0000000000db6340;  1 drivers
+v0000000000db52d0_0 .net "sum", 3 0, L_0000000000db6700;  1 drivers
+L_0000000000db6340 .part L_0000000000db67a0, 4, 1;
+L_0000000000db6700 .part L_0000000000db67a0, 0, 4;
+L_0000000000db56c0 .concat [ 4 1 0 0], L_0000000000db6fc0, L_0000000000db7548;
+L_0000000000db60c0 .concat [ 4 1 0 0], L_0000000000db6840, L_0000000000db7590;
+L_0000000000db59e0 .arith/sum 5, L_0000000000db56c0, L_0000000000db60c0;
+L_0000000000db5da0 .concat [ 1 4 0 0], v0000000000db5580_0, L_0000000000db75d8;
+L_0000000000db67a0 .arith/sum 5, L_0000000000db59e0, L_0000000000db5da0;
+S_0000000000d53ec0 .scope module, "a1" "fourbitadder" 3 16, 3 1 0, S_0000000000d56dd0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "cin";
+    .port_info 1 /INPUT 4 "a";
+    .port_info 2 /INPUT 4 "b";
+    .port_info 3 /OUTPUT 4 "sum";
+    .port_info 4 /OUTPUT 1 "cout";
+v0000000000db5050_0 .net *"_s11", 4 0, L_0000000000db6c00;  1 drivers
+v0000000000db4290_0 .net *"_s13", 4 0, L_0000000000db71a0;  1 drivers
+L_0000000000db76b0 .functor BUFT 1, C4<0000>, C4<0>, C4<0>, C4<0>;
+v0000000000db4a10_0 .net *"_s16", 3 0, L_0000000000db76b0;  1 drivers
+v0000000000db48d0_0 .net *"_s17", 4 0, L_0000000000db6a20;  1 drivers
+L_0000000000db7620 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0000000000db4650_0 .net/2u *"_s3", 0 0, L_0000000000db7620;  1 drivers
+v0000000000db39d0_0 .net *"_s5", 4 0, L_0000000000db6b60;  1 drivers
+L_0000000000db7668 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0000000000db3b10_0 .net/2u *"_s7", 0 0, L_0000000000db7668;  1 drivers
+v0000000000db3570_0 .net *"_s9", 4 0, L_0000000000db5620;  1 drivers
+v0000000000db4010_0 .net "a", 3 0, L_0000000000db68e0;  1 drivers
+v0000000000db4330_0 .net "b", 3 0, L_0000000000db65c0;  1 drivers
+v0000000000db4fb0_0 .net "cin", 0 0, L_0000000000db5c60;  1 drivers
+v0000000000db4970_0 .net "cout", 0 0, L_0000000000db7060;  1 drivers
+v0000000000db4790_0 .net "sum", 3 0, L_0000000000db6ac0;  1 drivers
+L_0000000000db7060 .part L_0000000000db6a20, 4, 1;
+L_0000000000db6ac0 .part L_0000000000db6a20, 0, 4;
+L_0000000000db6b60 .concat [ 4 1 0 0], L_0000000000db68e0, L_0000000000db7620;
+L_0000000000db5620 .concat [ 4 1 0 0], L_0000000000db65c0, L_0000000000db7668;
+L_0000000000db6c00 .arith/sum 5, L_0000000000db6b60, L_0000000000db5620;
+L_0000000000db71a0 .concat [ 1 4 0 0], L_0000000000db5c60, L_0000000000db76b0;
+L_0000000000db6a20 .arith/sum 5, L_0000000000db6c00, L_0000000000db71a0;
+S_0000000000d54050 .scope module, "a2" "fourbitadder" 3 17, 3 1 0, S_0000000000d56dd0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "cin";
+    .port_info 1 /INPUT 4 "a";
+    .port_info 2 /INPUT 4 "b";
+    .port_info 3 /OUTPUT 4 "sum";
+    .port_info 4 /OUTPUT 1 "cout";
+v0000000000db4b50_0 .net *"_s11", 4 0, L_0000000000db6ca0;  1 drivers
+v0000000000db4f10_0 .net *"_s13", 4 0, L_0000000000db5f80;  1 drivers
+L_0000000000db7788 .functor BUFT 1, C4<0000>, C4<0>, C4<0>, C4<0>;
+v0000000000db3610_0 .net *"_s16", 3 0, L_0000000000db7788;  1 drivers
+v0000000000db4830_0 .net *"_s17", 4 0, L_0000000000db6200;  1 drivers
+L_0000000000db76f8 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0000000000db4ab0_0 .net/2u *"_s3", 0 0, L_0000000000db76f8;  1 drivers
+v0000000000db4470_0 .net *"_s5", 4 0, L_0000000000db6de0;  1 drivers
+L_0000000000db7740 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0000000000db4bf0_0 .net/2u *"_s7", 0 0, L_0000000000db7740;  1 drivers
+v0000000000db4510_0 .net *"_s9", 4 0, L_0000000000db6160;  1 drivers
+v0000000000db4c90_0 .net "a", 3 0, L_0000000000db6e80;  1 drivers
+v0000000000db45b0_0 .net "b", 3 0, L_0000000000db6f20;  1 drivers
+v0000000000db46f0_0 .net "cin", 0 0, L_0000000000db6d40;  1 drivers
+v0000000000db4d30_0 .net "cout", 0 0, L_0000000000db6980;  1 drivers
+v0000000000db4dd0_0 .net "sum", 3 0, L_0000000000db7420;  1 drivers
+L_0000000000db6980 .part L_0000000000db6200, 4, 1;
+L_0000000000db7420 .part L_0000000000db6200, 0, 4;
+L_0000000000db6de0 .concat [ 4 1 0 0], L_0000000000db6e80, L_0000000000db76f8;
+L_0000000000db6160 .concat [ 4 1 0 0], L_0000000000db6f20, L_0000000000db7740;
+L_0000000000db6ca0 .arith/sum 5, L_0000000000db6de0, L_0000000000db6160;
+L_0000000000db5f80 .concat [ 1 4 0 0], L_0000000000db6d40, L_0000000000db7788;
+L_0000000000db6200 .arith/sum 5, L_0000000000db6ca0, L_0000000000db5f80;
+S_0000000000d541e0 .scope module, "a3" "fourbitadder" 3 18, 3 1 0, S_0000000000d56dd0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "cin";
+    .port_info 1 /INPUT 4 "a";
+    .port_info 2 /INPUT 4 "b";
+    .port_info 3 /OUTPUT 4 "sum";
+    .port_info 4 /OUTPUT 1 "cout";
+v0000000000db3e30_0 .net *"_s11", 4 0, L_0000000000db63e0;  1 drivers
+v0000000000db4e70_0 .net *"_s13", 4 0, L_0000000000db5940;  1 drivers
+L_0000000000db7860 .functor BUFT 1, C4<0000>, C4<0>, C4<0>, C4<0>;
+v0000000000db40b0_0 .net *"_s16", 3 0, L_0000000000db7860;  1 drivers
+v0000000000db3a70_0 .net *"_s17", 4 0, L_0000000000db5800;  1 drivers
+L_0000000000db77d0 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0000000000db36b0_0 .net/2u *"_s3", 0 0, L_0000000000db77d0;  1 drivers
+v0000000000db5230_0 .net *"_s5", 4 0, L_0000000000db58a0;  1 drivers
+L_0000000000db7818 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0000000000db3d90_0 .net/2u *"_s7", 0 0, L_0000000000db7818;  1 drivers
+v0000000000db3ed0_0 .net *"_s9", 4 0, L_0000000000db6520;  1 drivers
+v0000000000db41f0_0 .net "a", 3 0, L_0000000000db5760;  1 drivers
+v0000000000db50f0_0 .net "b", 3 0, L_0000000000db5ee0;  1 drivers
+v0000000000db5190_0 .net "cin", 0 0, L_0000000000db5d00;  1 drivers
+v0000000000db5370_0 .net "cout", 0 0, L_0000000000db7100;  alias, 1 drivers
+v0000000000db5410_0 .net "sum", 3 0, L_0000000000db7240;  1 drivers
+L_0000000000db7100 .part L_0000000000db5800, 4, 1;
+L_0000000000db7240 .part L_0000000000db5800, 0, 4;
+L_0000000000db58a0 .concat [ 4 1 0 0], L_0000000000db5760, L_0000000000db77d0;
+L_0000000000db6520 .concat [ 4 1 0 0], L_0000000000db5ee0, L_0000000000db7818;
+L_0000000000db63e0 .arith/sum 5, L_0000000000db58a0, L_0000000000db6520;
+L_0000000000db5940 .concat [ 1 4 0 0], L_0000000000db5d00, L_0000000000db7860;
+L_0000000000db5800 .arith/sum 5, L_0000000000db63e0, L_0000000000db5940;
+    .scope S_0000000000d5d090;
+T_0 ;
+    %vpi_call 2 8 "$dumpfile", "16bitadder.vcd" {0 0 0};
+    %vpi_call 2 9 "$dumpvars", 32'sb00000000000000000000000000000000, S_0000000000d5d090 {0 0 0};
+    %vpi_call 2 10 "$monitor", "time= %0t , Cin= %b |a= %b  | b= %b | ==> Sum= %b |carry= %b", $time, v0000000000db5580_0, v0000000000db3cf0_0, v0000000000db5b20_0, v0000000000db5bc0_0, v0000000000db7380_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000000000db5580_0, 0, 1;
+    %pushi/vec4 67, 0, 16;
+    %store/vec4 v0000000000db3cf0_0, 0, 16;
+    %pushi/vec4 45, 0, 16;
+    %store/vec4 v0000000000db5b20_0, 0, 16;
+    %delay 5, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000000000db5580_0, 0, 1;
+    %pushi/vec4 67, 0, 16;
+    %store/vec4 v0000000000db3cf0_0, 0, 16;
+    %pushi/vec4 45, 0, 16;
+    %store/vec4 v0000000000db5b20_0, 0, 16;
+    %delay 5, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000000000db5580_0, 0, 1;
+    %pushi/vec4 67, 0, 16;
+    %store/vec4 v0000000000db3cf0_0, 0, 16;
+    %pushi/vec4 45, 0, 16;
+    %store/vec4 v0000000000db5b20_0, 0, 16;
+    %delay 5, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000000000db5580_0, 0, 1;
+    %pushi/vec4 65535, 0, 16;
+    %store/vec4 v0000000000db3cf0_0, 0, 16;
+    %pushi/vec4 2, 0, 16;
+    %store/vec4 v0000000000db5b20_0, 0, 16;
+    %delay 5, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000000000db5580_0, 0, 1;
+    %pushi/vec4 65535, 0, 16;
+    %store/vec4 v0000000000db3cf0_0, 0, 16;
+    %pushi/vec4 2, 0, 16;
+    %store/vec4 v0000000000db5b20_0, 0, 16;
+    %delay 5, 0;
+    %vpi_call 2 17 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "16bitadder_tb.v";
+    "16bitadder.v";

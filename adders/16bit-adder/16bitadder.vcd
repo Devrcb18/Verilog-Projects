@@ -1,0 +1,122 @@
+$date
+	Mon Dec 21 15:29:47 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module sixteenbitadder_tb $end
+$var wire 16 ! sum [15:0] $end
+$var wire 1 " cout $end
+$var reg 16 # a [15:0] $end
+$var reg 16 $ b [15:0] $end
+$var reg 1 % cin $end
+$scope module dut $end
+$var wire 16 & a [15:0] $end
+$var wire 16 ' b [15:0] $end
+$var wire 1 % cin $end
+$var wire 3 ( t [2:0] $end
+$var wire 16 ) sum [15:0] $end
+$var wire 1 " cout $end
+$scope module a0 $end
+$var wire 4 * a [3:0] $end
+$var wire 4 + b [3:0] $end
+$var wire 1 % cin $end
+$var wire 4 , sum [3:0] $end
+$var wire 1 - cout $end
+$upscope $end
+$scope module a1 $end
+$var wire 4 . a [3:0] $end
+$var wire 4 / b [3:0] $end
+$var wire 1 0 cin $end
+$var wire 4 1 sum [3:0] $end
+$var wire 1 2 cout $end
+$upscope $end
+$scope module a2 $end
+$var wire 4 3 a [3:0] $end
+$var wire 4 4 b [3:0] $end
+$var wire 1 5 cin $end
+$var wire 4 6 sum [3:0] $end
+$var wire 1 7 cout $end
+$upscope $end
+$scope module a3 $end
+$var wire 4 8 a [3:0] $end
+$var wire 4 9 b [3:0] $end
+$var wire 1 : cin $end
+$var wire 4 ; sum [3:0] $end
+$var wire 1 " cout $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b0 ;
+0:
+b0 9
+b0 8
+07
+b0 6
+05
+b0 4
+b0 3
+02
+b111 1
+10
+b10 /
+b100 .
+1-
+b0 ,
+b1101 +
+b11 *
+b1110000 )
+b1 (
+b101101 '
+b1000011 &
+0%
+b101101 $
+b1000011 #
+0"
+b1110000 !
+$end
+#5
+b1110001 !
+b1110001 )
+b1 ,
+1%
+#10
+b1110000 !
+b1110000 )
+b0 ,
+0%
+#15
+1"
+1:
+17
+15
+b1 ,
+b0 1
+b111 (
+12
+b0 6
+b1 !
+b1 )
+b0 ;
+b10 +
+b0 /
+b1111 *
+b1111 .
+b1111 3
+b1111 8
+b10 $
+b10 '
+b1111111111111111 #
+b1111111111111111 &
+#20
+b10 !
+b10 )
+b10 ,
+1%
+#25
