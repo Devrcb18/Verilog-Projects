@@ -1,0 +1,88 @@
+#! /usr/local/iverilog/bin/vvp
+:ivl_version "11.0 (devel)" "(s20150603-642-g3bdb50da)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "vhdl_sys";
+:vpi_module "vhdl_textio";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_00000000010f2d20 .scope module, "four_bitadder_tb" "four_bitadder_tb" 2 1;
+ .timescale 0 0;
+v0000000001170bd0_0 .var "a", 3 0;
+v0000000001171530_0 .var "b", 3 0;
+v00000000011715d0_0 .var "cin", 0 0;
+v0000000001171350_0 .net "cout", 0 0, L_0000000001170b30;  1 drivers
+v00000000011713f0_0 .net "sum", 3 0, L_00000000011717b0;  1 drivers
+S_00000000010f2eb0 .scope module, "uut" "fourbitadder" 2 6, 3 1 0, S_00000000010f2d20;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "cin";
+    .port_info 1 /INPUT 4 "a";
+    .port_info 2 /INPUT 4 "b";
+    .port_info 3 /OUTPUT 4 "sum";
+    .port_info 4 /OUTPUT 1 "cout";
+v0000000001115600_0 .net *"_s11", 4 0, L_0000000001170a90;  1 drivers
+v00000000010f3040_0 .net *"_s13", 4 0, L_0000000001171030;  1 drivers
+L_0000000001171908 .functor BUFT 1, C4<0000>, C4<0>, C4<0>, C4<0>;
+v00000000010f30e0_0 .net *"_s16", 3 0, L_0000000001171908;  1 drivers
+v0000000001115850_0 .net *"_s17", 4 0, L_0000000001170ef0;  1 drivers
+L_0000000001171878 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v00000000011158f0_0 .net/2u *"_s3", 0 0, L_0000000001171878;  1 drivers
+v0000000001115990_0 .net *"_s5", 4 0, L_0000000001170db0;  1 drivers
+L_00000000011718c0 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0000000001115a30_0 .net/2u *"_s7", 0 0, L_00000000011718c0;  1 drivers
+v0000000001115ad0_0 .net *"_s9", 4 0, L_00000000011710d0;  1 drivers
+v0000000001115b70_0 .net "a", 3 0, v0000000001170bd0_0;  1 drivers
+v0000000001115c10_0 .net "b", 3 0, v0000000001171530_0;  1 drivers
+v0000000001115cb0_0 .net "cin", 0 0, v00000000011715d0_0;  1 drivers
+v00000000011709f0_0 .net "cout", 0 0, L_0000000001170b30;  alias, 1 drivers
+v00000000011712b0_0 .net "sum", 3 0, L_00000000011717b0;  alias, 1 drivers
+L_0000000001170b30 .part L_0000000001170ef0, 4, 1;
+L_00000000011717b0 .part L_0000000001170ef0, 0, 4;
+L_0000000001170db0 .concat [ 4 1 0 0], v0000000001170bd0_0, L_0000000001171878;
+L_00000000011710d0 .concat [ 4 1 0 0], v0000000001171530_0, L_00000000011718c0;
+L_0000000001170a90 .arith/sum 5, L_0000000001170db0, L_00000000011710d0;
+L_0000000001171030 .concat [ 1 4 0 0], v00000000011715d0_0, L_0000000001171908;
+L_0000000001170ef0 .arith/sum 5, L_0000000001170a90, L_0000000001171030;
+    .scope S_00000000010f2d20;
+T_0 ;
+    %vpi_call 2 8 "$dumpfile", "4bitadder.vcd" {0 0 0};
+    %vpi_call 2 9 "$dumpvars", 32'sb00000000000000000000000000000000, S_00000000010f2d20 {0 0 0};
+    %vpi_call 2 10 "$monitor", "time- %0t  C= %b | A= %b | B= %b  --> Sum= %b Carry =%b", $time, v00000000011715d0_0, v0000000001170bd0_0, v0000000001171530_0, v00000000011713f0_0, v0000000001171350_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000000011715d0_0, 0, 1;
+    %pushi/vec4 5, 0, 4;
+    %store/vec4 v0000000001170bd0_0, 0, 4;
+    %pushi/vec4 5, 0, 4;
+    %store/vec4 v0000000001171530_0, 0, 4;
+    %delay 5, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000000011715d0_0, 0, 1;
+    %pushi/vec4 5, 0, 4;
+    %store/vec4 v0000000001170bd0_0, 0, 4;
+    %pushi/vec4 5, 0, 4;
+    %store/vec4 v0000000001171530_0, 0, 4;
+    %delay 5, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000000011715d0_0, 0, 1;
+    %pushi/vec4 8, 0, 4;
+    %store/vec4 v0000000001170bd0_0, 0, 4;
+    %pushi/vec4 7, 0, 4;
+    %store/vec4 v0000000001171530_0, 0, 4;
+    %delay 5, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000000011715d0_0, 0, 1;
+    %pushi/vec4 8, 0, 4;
+    %store/vec4 v0000000001170bd0_0, 0, 4;
+    %pushi/vec4 7, 0, 4;
+    %store/vec4 v0000000001171530_0, 0, 4;
+    %delay 5, 0;
+    %vpi_call 2 16 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "4bitadder_tb.v";
+    "4bitadder.v";

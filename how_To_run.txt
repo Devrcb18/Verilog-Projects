@@ -1,0 +1,5 @@
+iverilog -o output.out input.v
+iverilog -o output_sim.out input.v input_tb.v
+vvp output.out
+vvp output_sim.out
+gtkwave input.vcd 

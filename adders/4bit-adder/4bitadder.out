@@ -1,0 +1,47 @@
+#! /usr/local/iverilog/bin/vvp
+:ivl_version "11.0 (devel)" "(s20150603-642-g3bdb50da)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "vhdl_sys";
+:vpi_module "vhdl_textio";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_0000000001132d20 .scope module, "fourbitadder" "fourbitadder" 2 1;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "cin";
+    .port_info 1 /INPUT 4 "a";
+    .port_info 2 /INPUT 4 "b";
+    .port_info 3 /OUTPUT 4 "sum";
+    .port_info 4 /OUTPUT 1 "cout";
+v0000000001132eb0_0 .net *"_s11", 4 0, L_00000000011a88c0;  1 drivers
+v0000000001132f50_0 .net *"_s13", 4 0, L_00000000011a8960;  1 drivers
+L_00000000011a8c98 .functor BUFT 1, C4<0000>, C4<0>, C4<0>, C4<0>;
+v0000000001132ff0_0 .net *"_s16", 3 0, L_00000000011a8c98;  1 drivers
+v0000000001133090_0 .net *"_s17", 4 0, L_00000000011a7c40;  1 drivers
+L_00000000011a8c08 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v000000000129ec90_0 .net/2u *"_s3", 0 0, L_00000000011a8c08;  1 drivers
+v000000000129ed30_0 .net *"_s5", 4 0, L_00000000011a8280;  1 drivers
+L_00000000011a8c50 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v000000000129edd0_0 .net/2u *"_s7", 0 0, L_00000000011a8c50;  1 drivers
+v000000000129ee70_0 .net *"_s9", 4 0, L_00000000011a8000;  1 drivers
+o0000000001154668 .functor BUFZ 4, C4<zzzz>; HiZ drive
+v000000000129ef10_0 .net "a", 3 0, o0000000001154668;  0 drivers
+o0000000001154698 .functor BUFZ 4, C4<zzzz>; HiZ drive
+v00000000011a7ab0_0 .net "b", 3 0, o0000000001154698;  0 drivers
+o00000000011546c8 .functor BUFZ 1, C4<z>; HiZ drive
+v00000000011a7b50_0 .net "cin", 0 0, o00000000011546c8;  0 drivers
+v00000000011a8500_0 .net "cout", 0 0, L_00000000011a8780;  1 drivers
+v00000000011a8140_0 .net "sum", 3 0, L_00000000011a7d80;  1 drivers
+L_00000000011a8780 .part L_00000000011a7c40, 4, 1;
+L_00000000011a7d80 .part L_00000000011a7c40, 0, 4;
+L_00000000011a8280 .concat [ 4 1 0 0], o0000000001154668, L_00000000011a8c08;
+L_00000000011a8000 .concat [ 4 1 0 0], o0000000001154698, L_00000000011a8c50;
+L_00000000011a88c0 .arith/sum 5, L_00000000011a8280, L_00000000011a8000;
+L_00000000011a8960 .concat [ 1 4 0 0], o00000000011546c8, L_00000000011a8c98;
+L_00000000011a7c40 .arith/sum 5, L_00000000011a88c0, L_00000000011a8960;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "4bitadder.v";
